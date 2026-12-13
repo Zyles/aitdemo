@@ -12,8 +12,7 @@ export interface AjvLike {
 
 /**
  * Makes an Ajv instance accept the shared schemas exactly as `validate` does. Only needed where
- * Ajv compiles them (the backend validates requests with `validate`, see
- * docs/ARCHITECTURE-NOTES.md "Schemas (TypeBox)"):
+ * Ajv compiles them (the backend validates requests with `validate`):
  *
  * - registers `example` as an annotation keyword: the schemas carry `example` for the Swagger
  *   UI, and Ajv's strict mode rejects unknown keywords;

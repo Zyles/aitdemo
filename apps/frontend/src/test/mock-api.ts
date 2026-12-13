@@ -417,7 +417,7 @@ export function mockApi(db: MockDb = createMockDb(), options: MockApiOptions = {
   }
 
   /**
-   * The backend's check order (docs/AUTH.md): 401 without a session, 403 for a missing CSRF
+   * The backend's check order (SPEC section 12): 401 without a session, 403 for a missing CSRF
    * header on a write, 403 for the wrong role. null = allowed.
    */
   function deny(request: Request, roles: readonly UserRole[]): HttpResponse<JsonBodyType> | null {
@@ -578,7 +578,7 @@ export function mockApi(db: MockDb = createMockDb(), options: MockApiOptions = {
     http.get(apiPath('/campaigns'), ({ request }) => {
       const denied = deny(request, ANY_ROLE);
       if (denied !== null) return denied;
-      // A member user sees only active campaigns that list their tier (docs/AUTH.md).
+      // A member user sees only active campaigns that list their tier (SPEC section 12).
       const user = signedInUser();
       const tierCode = db.members.find((member) => member.id === user.memberId)?.tierCode ?? '';
       const items =

@@ -24,7 +24,6 @@
         "tsconfig.json",
         "tsconfig.base.json",
         "turbo.json",
-        "docs/ARCHITECTURE-NOTES.md",
         "README.md"
       ],
       "outputs": []
