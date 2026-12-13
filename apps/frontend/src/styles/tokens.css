@@ -1,0 +1,297 @@
+/*
+ * Design tokens. This is the ONLY file in apps/frontend/src that may contain raw colour values
+ * (a test in src/styles/tokens.test.ts enforces it).
+ *
+ * Layers:
+ *   1. Primitives  raw values (colour scales, neutrals). Re-theme the app by editing this block only.
+ *   2. Semantic    what a colour is for (bg, surface, text, primary, danger, focus ring...).
+ *   3. Domain      rewards concepts (tier Silver / Gold, campaign).
+ *   4. Radius, spacing, shadow and font tokens.
+ *
+ * index.css maps the shadcn/ui variables (--background, --primary, ...) and the Tailwind v4
+ * @theme FROM these tokens. Components only use Tailwind utilities or the variables, never raw
+ * colours. Dark mode is not required, but nothing blocks it: a `.dark` block would only need to
+ * re-point the semantic and domain layers at other primitives.
+ *
+ * Contrast (WCAG 2.x, checked with `pnpm --filter @aitdemo/frontend contrast`, which reads this
+ * file; the same pairs are asserted in src/styles/tokens.test.ts):
+ *   ink 900 text on orange 500 (primary button, active nav)  8.14:1  (white would be 2.13:1)
+ *   ink 900 text on orange 400 (hover)                        9.18:1
+ *   ink 900 text on bg / surface                             16.07:1 / 17.33:1
+ *   text-muted (neutral 600) on bg / surface-muted            7.01:1 / 6.48:1
+ *   focus ring (orange 700) on surface / bg                   4.88:1 / 4.52:1 (non-text: 3:1)
+ *   active nav edge (orange 700) on sidebar surface           4.88:1 (the 500 fill is 2.13:1)
+ *   nav text on sidebar hover (surface-muted)                14.86:1
+ *   inverse brand band: text / muted / focus ring            17.33:1 / 10.35:1 / 9.18:1
+ *   tier Silver / tier Gold / campaign badge text             9.28:1 / 7.66:1 / 8.22:1
+ *   danger on surface / on danger-subtle / white on danger    6.57:1 / 5.75:1 / 6.57:1
+ *   success on surface / on success-subtle                    5.38:1 / 4.73:1
+ *   warning on surface                                        5.43:1
+ *   white on ink 900 / on ink 700 (secondary button, hover)  17.33:1 / 10.89:1
+ */
+
+:root {
+  /* ---------------------------------------------------------------- 1. Primitives ---------- */
+
+  /* Brand orange, sampled from assets/brand/logo.svg. 500 is the logo colour (249, 157, 28). */
+  --color-brand-50: #fff7eb;
+  --color-brand-100: #feebcd;
+  --color-brand-200: #fdd59b;
+  --color-brand-300: #fcc069;
+  --color-brand-400: #faad42;
+  --color-brand-500: #f99d1c;
+  --color-brand-600: #dc8206;
+  --color-brand-700: #a85f05;
+  --color-brand-800: #7a4507;
+  --color-brand-900: #4f2e08;
+
+  /* Accent scale: the brand orange in its accent role (CTA, focus ring, active nav, highlights). */
+  --color-accent-50: var(--color-brand-50);
+  --color-accent-100: var(--color-brand-100);
+  --color-accent-200: var(--color-brand-200);
+  --color-accent-300: var(--color-brand-300);
+  --color-accent-400: var(--color-brand-400);
+  --color-accent-500: var(--color-brand-500);
+  --color-accent-600: var(--color-brand-600);
+  --color-accent-700: var(--color-brand-700);
+  --color-accent-800: var(--color-brand-800);
+  --color-accent-900: var(--color-brand-900);
+
+  /* Warm neutrals. 900 is the near-black ink used for text and on orange surfaces. */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f8f6f3;
+  --color-neutral-100: #f1ede7;
+  --color-neutral-200: #e4ded5;
+  --color-neutral-300: #cfc7bb;
+  --color-neutral-400: #a59c8f;
+  --color-neutral-500: #7d7468;
+  --color-neutral-600: #5b5349;
+  --color-neutral-700: #423c34;
+  --color-neutral-800: #2c2823;
+  --color-neutral-900: #1d1a16;
+  --color-neutral-950: #12100d;
+
+  /* Cool grey (tier Silver). */
+  --color-slate-100: #eef1f5;
+  --color-slate-400: #94a0b0;
+  --color-slate-800: #36404d;
+
+  /* Deep amber / goldenrod (tier Gold): yellower and darker than the brand orange. */
+  --color-gold-100: #faf3d4;
+  --color-gold-500: #c9a00e;
+  --color-gold-800: #5e4a05;
+
+  /* Teal (campaign): the complement of the brand orange. */
+  --color-teal-100: #ddf4f0;
+  --color-teal-500: #13a594;
+  --color-teal-800: #0b4f47;
+
+  /* Status hues (100 / 700 for light mode, 300 / 900 for dark mode). */
+  --color-green-100: #e5f4ea;
+  --color-green-300: #7fd6a0;
+  --color-green-700: #1d7a3e;
+  --color-green-900: #133a22;
+  --color-red-100: #fdecea;
+  --color-red-300: #f9a8a0;
+  --color-red-700: #b42318;
+  --color-red-900: #4a1712;
+  --color-amber-300: #f2c46d;
+  --color-amber-700: #9a5b00;
+
+  /* Overlay behind dialogs: ink at 45 % opacity (light) and near-black at 65 % (dark). */
+  --color-ink-overlay: rgb(29 26 22 / 0.45);
+  --color-black-overlay: rgb(0 0 0 / 0.65);
+
+  /* ------------------------------------------------------------------ 2. Semantic ---------- */
+
+  --color-bg: var(--color-neutral-50);
+  --color-surface: var(--color-neutral-0);
+  --color-surface-muted: var(--color-neutral-100);
+  --color-text: var(--color-neutral-900);
+  --color-text-muted: var(--color-neutral-600);
+  --color-border: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-300);
+  --color-input: var(--color-neutral-300);
+
+  --color-primary: var(--color-accent-500);
+  --color-primary-hover: var(--color-accent-400);
+  /*
+   * White on orange: 2.13:1 on 500, 1.89:1 on the 400 hover (WCAG AA needs 4.5:1).
+   * Owner decision, see README accessibility note. One token: set it back to neutral-900 (8.14:1)
+   * or use a deeper fill such as accent-700 to meet AA.
+   */
+  --color-primary-foreground: var(--color-neutral-0);
+  --color-primary-subtle: var(--color-accent-50);
+  /* Hover / highlighted row background of ghost and outline controls, menu items. */
+  --color-surface-hover: var(--color-accent-50);
+
+  /* Ink button style for text-heavy secondary actions. */
+  --color-secondary: var(--color-neutral-900);
+  --color-secondary-hover: var(--color-neutral-700);
+  --color-secondary-foreground: var(--color-neutral-0);
+
+  --color-success: var(--color-green-700);
+  --color-success-subtle: var(--color-green-100);
+  --color-danger: var(--color-red-700);
+  --color-danger-subtle: var(--color-red-100);
+  --color-danger-foreground: var(--color-neutral-0);
+  --color-warning: var(--color-amber-700);
+
+  --color-focus-ring: var(--color-accent-700);
+
+  /* Focus ring on dark (inverse) surfaces. */
+  --color-focus-ring-inverse: var(--color-accent-400);
+  --color-overlay: var(--color-ink-overlay);
+
+  /*
+   * Inverse surface: the ink strip across the top of the screen, i.e. the brand band at the top
+   * of the sidebar plus the top bar next to it (one continuous strip). The supplied logo is a
+   * WHITE wordmark plus the orange mark on a transparent background, so it needs a dark surface
+   * to be readable (it is shown as supplied, never recoloured).
+   */
+  --color-inverse-surface: var(--color-neutral-900);
+  --color-inverse-text: var(--color-neutral-0);
+  --color-inverse-text-muted: var(--color-neutral-300);
+  --color-inverse-border: var(--color-neutral-700);
+  /* Hover / open state of icon buttons on the ink strip (theme toggle, sidebar trigger, avatar). */
+  --color-inverse-hover: var(--color-neutral-800);
+
+  /* Navigation sidebar (mapped to the shadcn --sidebar-* variables in index.css). */
+  --color-nav-bg: var(--color-surface);
+  --color-nav-text: var(--color-text);
+  --color-nav-hover: var(--color-surface-muted);
+  --color-nav-active: var(--color-primary);
+  --color-nav-active-hover: var(--color-primary-hover);
+  --color-nav-active-text: var(--color-primary-foreground);
+  /* Darker orange edge on the active item: the 500 fill alone is only 2.13:1 against white. */
+  --color-nav-active-edge: var(--color-accent-700);
+  --color-nav-border: var(--color-border);
+
+  /* ------------------------------------------------------------------- 3. Domain ----------- */
+
+  /* Solid swatch (dots, borders); -foreground is the text colour on -subtle (badges). */
+  --color-tier-silver: var(--color-slate-400);
+  --color-tier-silver-foreground: var(--color-slate-800);
+  --color-tier-silver-subtle: var(--color-slate-100);
+
+  --color-tier-gold: var(--color-gold-500);
+  --color-tier-gold-foreground: var(--color-gold-800);
+  --color-tier-gold-subtle: var(--color-gold-100);
+
+  --color-campaign: var(--color-teal-500);
+  --color-campaign-foreground: var(--color-teal-800);
+  --color-campaign-subtle: var(--color-teal-100);
+
+  /*
+   * Dashboard charts (SPEC 14), mapped to shadcn's --chart-1..5 in index.css. Bars are graphics,
+   * so each colour needs 3:1 against the card surface (WCAG 1.4.11); the plain 500 orange is only
+   * 2.13:1 on white, so light mode uses the deeper 700 step of the same orange.
+   *   1 points (brand orange)  2 campaign bonus (teal)  3 tier Silver  4 tier Gold  5 other
+   */
+  --color-chart-1: var(--color-accent-700);
+  --color-chart-2: var(--color-teal-500);
+  --color-chart-3: var(--color-slate-800);
+  --color-chart-4: var(--color-gold-800);
+  --color-chart-5: var(--color-neutral-500);
+
+  /*
+   * User avatars (initials, no photos, SPEC 13.6): a deterministic pick from these four by the
+   * username. -foreground is the initials colour on the fill.
+   */
+  --color-avatar-1: var(--color-gold-100);
+  --color-avatar-1-foreground: var(--color-gold-800);
+  --color-avatar-2: var(--color-brand-100);
+  --color-avatar-2-foreground: var(--color-brand-900);
+  --color-avatar-3: var(--color-teal-100);
+  --color-avatar-3-foreground: var(--color-teal-800);
+  --color-avatar-4: var(--color-slate-100);
+  --color-avatar-4-foreground: var(--color-slate-800);
+
+  /* ------------------------------------------- 4. Radius, spacing, shadow and font --------- */
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --shadow-sm: 0 1px 2px 0 rgb(29 26 22 / 0.06);
+  --shadow-md: 0 2px 6px -1px rgb(29 26 22 / 0.1), 0 1px 3px -1px rgb(29 26 22 / 0.08);
+  --shadow-lg: 0 12px 32px -8px rgb(29 26 22 / 0.25);
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, 'Liberation Mono', monospace;
+
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+}
+
+/*
+ * Dark theme (`dark` class on <html>, set by the theme toggle and the inline script in
+ * index.html). Redefines ONLY semantic and domain tokens; the primitives above never change, and
+ * every alias (nav-*, inverse band, shadcn variables in index.css) follows automatically.
+ * The brand orange stays the same orange with white text on it (owner decision, see above).
+ * The ink brand band behind the logo stays ink (one step darker than the dark sidebar).
+ */
+.dark {
+  --color-bg: var(--color-neutral-950);
+  --color-surface: var(--color-neutral-900);
+  --color-surface-muted: var(--color-neutral-800);
+  --color-surface-hover: var(--color-neutral-800);
+  --color-text: var(--color-neutral-50);
+  --color-text-muted: var(--color-neutral-300);
+  --color-border: var(--color-neutral-700);
+  --color-border-strong: var(--color-neutral-600);
+  --color-input: var(--color-neutral-600);
+
+  --color-primary-subtle: var(--color-brand-900);
+
+  /* The "ink" secondary button becomes a light button on dark surfaces. */
+  --color-secondary: var(--color-neutral-100);
+  --color-secondary-hover: var(--color-neutral-300);
+  --color-secondary-foreground: var(--color-neutral-900);
+
+  --color-success: var(--color-green-300);
+  --color-success-subtle: var(--color-green-900);
+  --color-danger: var(--color-red-300);
+  --color-danger-subtle: var(--color-red-900);
+  --color-danger-foreground: var(--color-neutral-900);
+  --color-warning: var(--color-amber-300);
+
+  --color-focus-ring: var(--color-accent-400);
+  --color-overlay: var(--color-black-overlay);
+
+  --color-inverse-surface: var(--color-neutral-950);
+  --color-inverse-border: var(--color-neutral-800);
+
+  --color-nav-active-edge: var(--color-accent-300);
+
+  --color-tier-silver-foreground: var(--color-slate-100);
+  --color-tier-silver-subtle: var(--color-slate-800);
+  --color-tier-gold-foreground: var(--color-gold-100);
+  --color-tier-gold-subtle: var(--color-gold-800);
+  --color-campaign-foreground: var(--color-teal-100);
+  --color-campaign-subtle: var(--color-teal-800);
+
+  --color-chart-1: var(--color-accent-500);
+  --color-chart-3: var(--color-slate-400);
+  --color-chart-4: var(--color-gold-500);
+  --color-chart-5: var(--color-neutral-400);
+
+  --color-avatar-1: var(--color-gold-800);
+  --color-avatar-1-foreground: var(--color-gold-100);
+  --color-avatar-2: var(--color-brand-800);
+  --color-avatar-2-foreground: var(--color-brand-100);
+  --color-avatar-3: var(--color-teal-800);
+  --color-avatar-3-foreground: var(--color-teal-100);
+  --color-avatar-4: var(--color-slate-800);
+  --color-avatar-4-foreground: var(--color-slate-100);
+}

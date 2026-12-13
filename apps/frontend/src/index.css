@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './styles/tokens.css';
+
+/*
+ * shadcn/ui variables and the Tailwind v4 theme, both mapped FROM the design tokens in
+ * styles/tokens.css. No colour values here: only var() references to tokens.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-text);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-primary-foreground);
+  --secondary: var(--color-secondary);
+  --secondary-foreground: var(--color-secondary-foreground);
+  --muted: var(--color-surface-muted);
+  --muted-foreground: var(--color-text-muted);
+  --accent: var(--color-surface-hover);
+  --accent-foreground: var(--color-text);
+  --destructive: var(--color-danger);
+  --destructive-foreground: var(--color-danger-foreground);
+  --border: var(--color-border);
+  --input: var(--color-input);
+  --ring: var(--color-focus-ring);
+  --radius: var(--radius-lg);
+
+  --sidebar: var(--color-nav-bg);
+  --sidebar-foreground: var(--color-nav-text);
+  --sidebar-primary: var(--color-nav-active);
+  --sidebar-primary-foreground: var(--color-nav-active-text);
+  --sidebar-primary-hover: var(--color-nav-active-hover);
+  --sidebar-primary-edge: var(--color-nav-active-edge);
+  --sidebar-accent: var(--color-nav-hover);
+  --sidebar-accent-foreground: var(--color-nav-text);
+  --sidebar-border: var(--color-nav-border);
+  --sidebar-ring: var(--color-focus-ring);
+
+  --chart-1: var(--color-chart-1);
+  --chart-2: var(--color-chart-2);
+  --chart-3: var(--color-chart-3);
+  --chart-4: var(--color-chart-4);
+  --chart-5: var(--color-chart-5);
+}
+
+/*
+ * Tailwind utilities. The default Tailwind palette is switched off (`--color-*: initial`) so
+ * only token-backed colours exist (`bg-red-500` does not compile). `inline` makes each utility
+ * use the var() reference directly (`bg-tier-gold` -> `var(--color-tier-gold)`), and
+ * `reference` stops Tailwind from re-emitting these names as variables. Several token names
+ * (`--color-primary`, `--color-tier-gold`, ...) are also Tailwind theme names, so without
+ * `reference` the theme layer would declare self-referencing copies of them. The token in
+ * tokens.css stays the single definition.
+ */
+@theme inline reference {
+  --color-*: initial;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-subtle: var(--color-primary-subtle);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--color-secondary-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--color-border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--color-surface);
+  --color-overlay: var(--color-overlay);
+
+  --color-success: var(--color-success);
+  --color-success-subtle: var(--color-success-subtle);
+  --color-danger: var(--color-danger);
+  --color-danger-subtle: var(--color-danger-subtle);
+  --color-warning: var(--color-warning);
+
+  --color-tier-silver: var(--color-tier-silver);
+  --color-tier-silver-foreground: var(--color-tier-silver-foreground);
+  --color-tier-silver-subtle: var(--color-tier-silver-subtle);
+  --color-tier-gold: var(--color-tier-gold);
+  --color-tier-gold-foreground: var(--color-tier-gold-foreground);
+  --color-tier-gold-subtle: var(--color-tier-gold-subtle);
+  --color-campaign: var(--color-campaign);
+  --color-campaign-foreground: var(--color-campaign-foreground);
+  --color-campaign-subtle: var(--color-campaign-subtle);
+  --color-brand: var(--color-brand-500);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-avatar-1: var(--color-avatar-1);
+  --color-avatar-1-foreground: var(--color-avatar-1-foreground);
+  --color-avatar-2: var(--color-avatar-2);
+  --color-avatar-2-foreground: var(--color-avatar-2-foreground);
+  --color-avatar-3: var(--color-avatar-3);
+  --color-avatar-3-foreground: var(--color-avatar-3-foreground);
+  --color-avatar-4: var(--color-avatar-4);
+  --color-avatar-4-foreground: var(--color-avatar-4-foreground);
+  --color-inverse: var(--color-inverse-surface);
+  --color-inverse-foreground: var(--color-inverse-text);
+  --color-inverse-muted: var(--color-inverse-text-muted);
+  --color-inverse-border: var(--color-inverse-border);
+  --color-inverse-hover: var(--color-inverse-hover);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary-hover: var(--sidebar-primary-hover);
+  --color-sidebar-primary-edge: var(--sidebar-primary-edge);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --shadow-xs: var(--shadow-sm);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color-scheme: light;
+  }
+
+  /* Native controls (scrollbars, <select> lists) follow the theme too. */
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* One visible focus style for every keyboard-focusable element, from the focus-ring token. */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  [data-surface='inverse'] :focus-visible {
+    outline-color: var(--color-focus-ring-inverse);
+  }
+}

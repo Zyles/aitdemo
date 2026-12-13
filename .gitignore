@@ -1,0 +1,46 @@
+﻿# Dependencies
+node_modules
+
+# Build output and caches
+.turbo
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Test output
+coverage
+
+# SQLite databases (recreate with `pnpm seed`)
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-shm
+*.db-wal
+apps/backend/data
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editors and OS
+.idea
+.DS_Store
+*.suo
+*.sw?
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# AI agent worktrees
+.claude/worktrees/
+
+# Local Claude Code settings
+.claude/settings.local.json

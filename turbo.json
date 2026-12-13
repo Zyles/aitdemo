@@ -1,0 +1,42 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalDependencies": ["tsconfig.base.json", "vite.config.ts", ".nvmrc", "pnpm-workspace.yaml"],
+  "tasks": {
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "!tests/**", "!**/*.test.ts", "!**/*.test.tsx", "!coverage/**"],
+      "outputs": ["dist/**"]
+    },
+    "lint": {
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "!dist/**", "!coverage/**"],
+      "outputs": []
+    },
+    "//#lint:root": {
+      "inputs": [
+        "vite.config.ts",
+        "package.json",
+        "pnpm-workspace.yaml",
+        "tsconfig.json",
+        "tsconfig.base.json",
+        "turbo.json",
+        "docs/ARCHITECTURE-NOTES.md",
+        "README.md"
+      ],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "!dist/**", "!coverage/**"],
+      "outputs": ["coverage/**"]
+    },
+    "dev": {
+      "persistent": true,
+      "cache": false
+    }
+  }
+}

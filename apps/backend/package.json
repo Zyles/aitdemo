@@ -1,0 +1,36 @@
+{
+  "name": "@aitdemo/backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Rewards points REST API: Fastify 5, Kysely, SQLite (better-sqlite3), TypeBox schemas from @aitdemo/shared",
+  "type": "module",
+  "scripts": {
+    "dev": "node --conditions=development --watch src/server.ts",
+    "build": "vp pack",
+    "start": "cross-env NODE_ENV=production node --enable-source-maps dist/server.mjs",
+    "seed": "node --conditions=development src/scripts/seed.ts",
+    "kpi:rebuild": "node --conditions=development src/scripts/kpi-rebuild.ts",
+    "test": "vp test run --coverage",
+    "lint": "vp check"
+  },
+  "dependencies": {
+    "@aitdemo/shared": "workspace:*",
+    "@fastify/cookie": "catalog:",
+    "@fastify/static": "catalog:",
+    "@fastify/swagger": "catalog:",
+    "@fastify/swagger-ui": "catalog:",
+    "@fastify/type-provider-typebox": "catalog:",
+    "better-sqlite3": "catalog:",
+    "cross-env": "catalog:",
+    "fastify": "catalog:",
+    "kysely": "catalog:",
+    "typebox": "catalog:"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "catalog:",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}
